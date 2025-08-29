@@ -1,0 +1,35 @@
+#include <gtest/gtest.h>
+
+#include "money.hxx"
+
+TEST(MoneyTest, MultiplicationTest)
+{
+  Dollar five(5);
+  EXPECT_EQ(Dollar(10), five.times(2));
+  EXPECT_EQ(Dollar(15), five.times(3));
+}
+
+TEST(MoneyTest, EqualityTest)
+{
+  // Equality Tests for Dollar class
+  EXPECT_TRUE(Dollar(5).equals(Dollar(5)));
+  EXPECT_FALSE(Dollar(5).equals(Dollar(6)));
+  EXPECT_TRUE(Dollar(5) == Dollar(5));
+  EXPECT_FALSE(Dollar(5) == Dollar(6));
+
+  // Equality Tests for Franc class
+  EXPECT_TRUE(Franc(5).equals(Franc(5)));
+  EXPECT_FALSE(Franc(5).equals(Franc(6)));
+  EXPECT_TRUE(Franc(5) == Franc(5));
+  EXPECT_FALSE(Franc(5) == Franc(6));
+
+  // Make sure that different currency classes don't equal to each other even if the internal values are the same
+  EXPECT_FALSE(Franc(5) == Dollar(5));
+}
+
+TEST(MoneyTest, FrancMultiplicationTest)
+{
+  Franc five(5);
+  EXPECT_EQ(Franc(10), five.times(2));
+  EXPECT_EQ(Franc(15), five.times(3));
+}
