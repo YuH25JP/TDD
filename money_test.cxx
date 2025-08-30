@@ -24,6 +24,7 @@ TEST(MoneyTest, EqualityTest)
   EXPECT_FALSE(Franc(5) == Franc(6));
 
   // Make sure that different currency classes don't equal to each other even if the internal values are the same
+  EXPECT_FALSE(Franc(5).equals(Dollar(5)));
   EXPECT_FALSE(Franc(5) == Dollar(5));
 }
 
